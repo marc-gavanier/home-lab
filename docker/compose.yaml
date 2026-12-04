@@ -8,6 +8,19 @@ x-nextcloud-hosts: &nextcloud-hosts
   - "drive.${DOMAIN}:${PI_LAN_IP}"
   - "office.${DOMAIN}:${PI_LAN_IP}"
 
+x-nextcloud-volumes: &nextcloud-volumes
+  - ${SERVICES_DATA_DIR}/nextcloud/data:/var/www/html
+  - ./configs/nextcloud/zz-disable-jit.ini:/usr/local/etc/php/conf.d/zz-disable-jit.ini:ro
+  - ${MEDIA_DIR}/photos:/external/photos:ro
+  - ${MEDIA_DIR}/music:/external/music:ro
+  - ${LIBRARY_DIR}/movies:/external/videos/movies:ro
+  - ${LIBRARY_DIR}/shows:/external/videos/shows:ro
+  - ${MEDIA_DIR}/videos/home-videos:/external/videos/home-videos:ro
+  - ${MEDIA_DIR}/videos/music-videos:/external/videos/music-videos:ro
+  - ${SERVICES_DATA_DIR}/paperless/media/documents/originals:/external/papers:ro
+  - ${SERVICES_DATA_DIR}/paperless/consume:/inbox/papers
+  - ${SERVICES_DATA_DIR}/notes:/notes
+
 x-kuma-hosts: &kuma-hosts
   - "books.${DOMAIN}:${PI_LAN_IP}"
   - "dns.${DOMAIN}:${PI_LAN_IP}"
@@ -324,18 +337,7 @@ services:
       LC_ALL: C.UTF-8
     secrets:
       - nextcloud_redis_password
-    volumes:
-      - ${SERVICES_DATA_DIR}/nextcloud/data:/var/www/html
-      - ./configs/nextcloud/zz-disable-jit.ini:/usr/local/etc/php/conf.d/zz-disable-jit.ini:ro
-      - ${MEDIA_DIR}/photos:/external/photos:ro
-      - ${MEDIA_DIR}/music:/external/music:ro
-      - ${LIBRARY_DIR}/movies:/external/videos/movies:ro
-      - ${LIBRARY_DIR}/shows:/external/videos/shows:ro
-      - ${MEDIA_DIR}/videos/home-videos:/external/videos/home-videos:ro
-      - ${MEDIA_DIR}/videos/music-videos:/external/videos/music-videos:ro
-      - ${SERVICES_DATA_DIR}/paperless/media/documents/originals:/external/papers:ro
-      - ${SERVICES_DATA_DIR}/paperless/consume:/inbox/papers
-      - ${SERVICES_DATA_DIR}/notes:/notes
+    volumes: *nextcloud-volumes
     extra_hosts: *nextcloud-hosts
     networks:
       - proxy
@@ -426,9 +428,7 @@ services:
         condition: service_healthy
       nextcloud-redis:
         condition: service_started
-    volumes:
-      - ${SERVICES_DATA_DIR}/nextcloud/data:/var/www/html
-      - ./configs/nextcloud/zz-disable-jit.ini:/usr/local/etc/php/conf.d/zz-disable-jit.ini:ro
+    volumes: *nextcloud-volumes
     extra_hosts: *nextcloud-hosts
     networks:
       - internal
