@@ -123,7 +123,7 @@ services:
       retries: 3
 
   traefik:
-    image: traefik:v3.7.19
+    image: traefik:v3.8.2
     container_name: traefik
     restart: unless-stopped
     security_opt: *no-new-privs
@@ -165,7 +165,7 @@ services:
       start_period: 240s
 
   traefik-log-redactor:
-    image: alpine:3.24
+    image: alpine:3.25
     container_name: traefik-log-redactor
     logging:
       driver: json-file
@@ -251,7 +251,7 @@ services:
       start_period: 120s
 
   dnsproxy:
-    image: adguard/dnsproxy:v0.86.0
+    image: adguard/dnsproxy:v0.87.1
     container_name: dnsproxy
     restart: unless-stopped
     security_opt: *no-new-privs
@@ -309,7 +309,7 @@ services:
       - "traefik.http.services.wireguard.loadbalancer.server.port=51821"
 
   nextcloud:
-    image: nextcloud:35.0.3-apache
+    image: nextcloud:35.0.4-apache
     container_name: nextcloud
     restart: "no"
     security_opt: *no-new-privs
@@ -356,7 +356,7 @@ services:
       start_period: 120s
 
   nextcloud-db:
-    image: mariadb:12.3.3
+    image: mariadb:12.3.4
     container_name: nextcloud-db
     restart: "no"
     stop_grace_period: 90s
@@ -389,7 +389,7 @@ services:
       start_period: 180s
 
   nextcloud-redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     container_name: nextcloud-redis
     restart: "no"
     security_opt: *no-new-privs
@@ -410,7 +410,7 @@ services:
       retries: 3
 
   nextcloud-cron:
-    image: nextcloud:35.0.3-apache
+    image: nextcloud:35.0.4-apache
     container_name: nextcloud-cron
     restart: "no"
     security_opt: *no-new-privs
@@ -434,7 +434,7 @@ services:
       - internal
 
   nextcloud-notify-push:
-    image: nextcloud:35.0.3-apache
+    image: nextcloud:35.0.4-apache
     container_name: nextcloud-notify-push
     restart: "no"
     stop_signal: SIGTERM
@@ -580,7 +580,7 @@ services:
       start_interval: 15s
 
   navidrome:
-    image: deluan/navidrome:0.64.2
+    image: deluan/navidrome:0.65.0
     container_name: navidrome
     restart: "no"
     security_opt: *no-new-privs
@@ -670,7 +670,7 @@ services:
       - internal
 
   immich-redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     container_name: immich-redis
     restart: "no"
     security_opt: *no-new-privs
@@ -724,7 +724,7 @@ services:
       start_period: 180s
 
   transmission:
-    image: linuxserver/transmission:4.1.4-r0-ls370
+    image: linuxserver/transmission:4.1.4-r0-ls373
     container_name: transmission
     restart: "no"
     security_opt: *no-new-privs
@@ -770,7 +770,7 @@ services:
       retries: 3
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:3.0.2
+    image: lscr.io/linuxserver/prowlarr:3.1.0
     container_name: prowlarr
     dns:
       - ${PI_LAN_IP}
@@ -901,7 +901,7 @@ services:
       - "traefik.http.services.uptime.loadbalancer.server.port=3001"
 
   searxng:
-    image: searxng/searxng:2026.11.21-c6ee3e9fd
+    image: searxng/searxng:2026.12.12-782b59810
     container_name: searxng
     restart: "no"
     security_opt: *no-new-privs
@@ -983,7 +983,7 @@ services:
       - "traefik.http.services.netdata.loadbalancer.server.port=19999"
 
   dozzle:
-    image: amir20/dozzle:v11.5.0
+    image: amir20/dozzle:v11.6.2
     container_name: dozzle
     restart: "no"
     security_opt: *no-new-privs
@@ -1079,7 +1079,7 @@ services:
       - "traefik.http.services.calibre-web.loadbalancer.server.port=8083"
 
   miniflux:
-    image: miniflux/miniflux:2.3.5
+    image: miniflux/miniflux:2.3.6
     container_name: miniflux
     restart: "no"
     security_opt: *no-new-privs
@@ -1149,7 +1149,7 @@ services:
       start_period: 90s
 
   forgejo:
-    image: codeberg.org/forgejo/forgejo:17.0.2-rootless
+    image: codeberg.org/forgejo/forgejo:17.0.3-rootless
     container_name: forgejo
     restart: "no"
     security_opt: *no-new-privs
@@ -1189,7 +1189,7 @@ services:
       - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
 
   paperless:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     container_name: paperless
     restart: "no"
     security_opt: *no-new-privs
@@ -1246,7 +1246,7 @@ services:
       - "traefik.http.services.paperless.loadbalancer.server.port=8000"
 
   paperless-redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     container_name: paperless-redis
     restart: "no"
     security_opt: *no-new-privs
