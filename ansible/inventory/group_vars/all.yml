@@ -114,6 +114,11 @@ dozzle_admin_name: "Admin"
 
 nextcloud_lock_timeout_minutes: 60
 
+nextcloud_forbidden_filenames:
+  - .htaccess
+  - .cc-writes
+  - .remember
+
 nextcloud_rescanned_mounts:
   - Papers
   - Inbox
