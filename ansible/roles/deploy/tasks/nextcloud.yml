@@ -87,6 +87,36 @@
     - nextcloud_up
     - (nc_sysconf.stdout | from_json).system[item.key] | default('') | string | lower != item.value | string | lower
 
+- name: nextcloud | Refuse a forbidden file name list that would drop the default
+  ansible.builtin.assert:
+    that:
+      - nextcloud_forbidden_filenames | length > 0
+      - "'.htaccess' in nextcloud_forbidden_filenames"
+    fail_msg: >-
+      nextcloud_forbidden_filenames must keep .htaccess, Nextcloud's own default: the list
+      replaces it, so leaving it out would let a client upload one.
+    quiet: true
+  when: nextcloud_up
+
+- name: nextcloud | Clear the forbidden file names before writing the expected list
+  ansible.builtin.command:
+    cmd: docker exec -u www-data nextcloud php occ config:system:delete forbidden_filenames
+  changed_when: true
+  when:
+    - nextcloud_up
+    - (nc_sysconf.stdout | from_json).system.forbidden_filenames | default(['.htaccess']) != nextcloud_forbidden_filenames
+
+- name: nextcloud | Skip the runtime folders of Claude Code in every storage
+  ansible.builtin.command:
+    cmd: "docker exec -u www-data nextcloud php occ config:system:set forbidden_filenames {{ idx }} --value={{ item }}"
+  loop: "{{ nextcloud_forbidden_filenames }}"
+  loop_control:
+    index_var: idx
+  changed_when: true
+  when:
+    - nextcloud_up
+    - (nc_sysconf.stdout | from_json).system.forbidden_filenames | default(['.htaccess']) != nextcloud_forbidden_filenames
+
 - name: nextcloud | Read the files_lock timeout
   ansible.builtin.command:
     cmd: docker exec -u www-data nextcloud php occ config:app:get files_lock lock_timeout

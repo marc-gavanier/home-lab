@@ -26,6 +26,11 @@ The notes live in `/mnt/data/services/notes`, a plain directory on the encrypted
 - The directory is owned by uid 33 (Nextcloud), mode 0770; POSIX ACLs give `claude` access,
   and default ACLs give both `claude` and uid 33 `rwx` on everything created inside.
 - rclone, its unit, its credential and the `drive` host pin are removed.
+- Nextcloud forbids the names of the runtime folders Claude Code and its remember plugin
+  create in the vault, `.cc-writes` and `.remember` (`forbidden_filenames`, with `.htaccess`,
+  its default): a local storage skips a forbidden name when it lists a folder, so these
+  folders are never opened, indexed nor synced. `.claude` itself stays synced, since its
+  agents, skills and settings are shared between the workstation and the Pi.
 
 ## Consequences
 
@@ -39,8 +44,17 @@ The notes live in `/mnt/data/services/notes`, a plain directory on the encrypted
 - A tool that creates a file with an explicit mode narrower than 0660 limits the ACL mask on
   that file; Nextcloud still replaces it (it writes a part file and renames, which needs only
   the directory), but cannot append to it in place.
+- Claude Code creates `.claude/.cc-writes` with mode 0700, which leaves the ACL mask empty:
+  Nextcloud could not open it, gave `.claude` a new etag at every check and pushed a change,
+  and the desktop client resynced every folder in a loop from 2026-12-11 to 2026-12-14.
+  Forbidding the name ends it. `forbidden_filenames` applies to every storage of the server:
+  a `.remember` elsewhere is no longer synced either, and a desktop client must exclude
+  `.remember/` before the server hides it, or it takes the hiding for a deletion.
 
 ## Alternatives considered
+
+- **Opening `.cc-writes` to Nextcloud** (a path unit that widens its mode once created) —
+  keeps a runtime folder nobody reads in the index and adds a moving part. Rejected.
 
 - **`--vfs-cache-mode full`** — keeps every read going through Nextcloud for the metadata
   check, and the first search after a restart stays slow. Rejected as the fix, it treats the

@@ -114,6 +114,17 @@ argument_specs:
           Nextcloud ships that cron and disables it by default: -1 means never expire, so a lock
           left behind by a client that died outlives it and the file silently stops syncing. There
           is no refresh, so this must outlast a real editing session.
+      nextcloud_forbidden_filenames:
+        type: list
+        elements: str
+        required: false
+        description: >-
+          Lower-case names Nextcloud refuses and skips when it lists a local storage (group_vars
+          keeps .htaccess, the default, and adds the runtime folders Claude Code and its remember
+          plugin create in the notes vault). Claude Code creates .cc-writes with mode 0700, which
+          the vault's default ACLs cannot open to Nextcloud: every check of the vault then gave
+          .claude a new etag and a push, and the desktop client resynced every folder in a loop.
+          Applies to every storage of the server, not only the vault.
       immich_db_name:
         type: str
         required: false
