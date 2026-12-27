@@ -122,6 +122,7 @@ nextcloud_forbidden_filenames:
 nextcloud_rescanned_mounts:
   - Papers
   - Inbox
+  - Notes
 
 miniflux_admin_user: "admin"
 

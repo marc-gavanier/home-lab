@@ -102,10 +102,11 @@ argument_specs:
         elements: str
         required: true
         description: >-
-          Nextcloud External Storage mount points another service writes to, rescanned every
+          Nextcloud External Storage mount points another process writes to, rescanned every
           10 minutes by homelab-nextcloud-scan. filesystem_check_changes only revalidates a
           folder someone opens, and a desktop sync client never opens the subfolders, so a file
-          Paperless files or consumes would otherwise never reach the workstation.
+          Paperless files or consumes, or a note Claude Code writes in the vault, would otherwise
+          never reach the workstation.
       nextcloud_lock_timeout_minutes:
         type: int
         required: false
