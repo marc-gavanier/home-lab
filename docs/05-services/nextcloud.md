@@ -51,9 +51,9 @@ The deploy (`roles/deploy`) re-applies on every run:
   `media/videos/music-videos` (operator), ADR-035.
 - `filesystem_check_changes: 1`: a folder is revalidated when opened. Unopened
   folders need a scan. A desktop sync client never opens subfolders, so `/Papers` and
-  `/Inbox`, which Paperless writes to, are rescanned every 10 minutes by
-  `homelab-nextcloud-scan` (`nextcloud_rescanned_mounts`); a failed run shows as a failed
-  unit in `Pi health`.
+  `/Inbox`, which Paperless writes to, and `/Notes`, which Claude Code writes to (ADR-045),
+  are rescanned every 10 minutes by `homelab-nextcloud-scan` (`nextcloud_rescanned_mounts`);
+  a failed run shows as a failed unit in `Pi health`.
 - `/mnt/data/media` is backed up; `/mnt/data/library` (films, series) is not.
 
 ## Common tasks

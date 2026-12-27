@@ -57,7 +57,7 @@
 - name: Post-configure Nextcloud (occ, apps, external storage)
   ansible.builtin.import_tasks: nextcloud.yml
 
-- name: Rescan the Nextcloud mounts Paperless writes to (ADR-042)
+- name: Rescan the Nextcloud mounts Paperless and Claude Code write to (ADR-042, ADR-045)
   ansible.builtin.import_tasks: nextcloud_scan.yml
   tags: [nextcloud-scan]
 

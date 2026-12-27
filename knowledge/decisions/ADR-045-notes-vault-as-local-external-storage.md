@@ -38,7 +38,11 @@ The notes live in `/mnt/data/services/notes`, a plain directory on the encrypted
 - Restic covers the notes through `/mnt/data/services`; ACLs are stored as extended
   attributes and restored with the files.
 - A write by Claude appears in Nextcloud at the next access to the folder, not as a push
-  event. Remotely Save polls, so the sync is unaffected.
+  event. Remotely Save polls, so the sync is unaffected. The desktop client never opens the
+  subfolders, so a note Claude wrote there never reached the workstation until a manual
+  `occ files:scan --path=admin/files/Notes` on 2026-12-27. `Notes` therefore joins
+  `nextcloud_rescanned_mounts`, rescanned every 10 minutes by `homelab-nextcloud-scan` like
+  the Paperless mounts (ADR-042).
 - The migration moved the files out of the user's home storage: Nextcloud file ids, versions
   and the trash of the old folder do not follow (no note was shared, checked 2026-11-25).
 - A tool that creates a file with an explicit mode narrower than 0660 limits the ACL mask on
