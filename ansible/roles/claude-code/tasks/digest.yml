@@ -72,6 +72,7 @@
       Group=claude
       WorkingDirectory=/home/claude
       Environment=HOME=/home/claude
+      BindPaths=/mnt/data/claude/tmp:/tmp
       SuccessExitStatus=1
       ExecStart=/home/claude/.local/share/feed-digest/digest.sh
       TimeoutStartSec=900
