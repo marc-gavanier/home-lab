@@ -72,6 +72,13 @@
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["https://github.com/**"],
       "overrideDatasource": "git-tags"
+    },
+    {
+      "description": "A CIS benchmark major renumbers its rules, and cis-audit.yml disables them by number: in 2.0.0, 34 of the 101 disabled numbers designate another rule. A major is a port of that playbook, never a version bump to merge.",
+      "matchManagers": ["ansible-galaxy"],
+      "matchPackageNames": ["https://github.com/ansible-lockdown/UBUNTU24-CIS"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     }
   ],
   "customManagers": [
@@ -108,13 +115,6 @@
       "depNameTemplate": "restic/rest-server",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.*)$"
-    },
-    {
-      "customType": "regex",
-      "description": "ansible-lockdown CIS role version — bumps surface new benchmark rules for review (the goss audit content tracks this version automatically)",
-      "managerFilePatterns": ["/^ansible/requirements\\.yml$/"],
-      "matchStrings": ["src:\\s*https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)\\s*\\n\\s*version:\\s*\"(?<currentValue>[0-9.]+)\""],
-      "datasourceTemplate": "github-tags"
     }
   ]
 }
