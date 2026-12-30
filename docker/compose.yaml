@@ -788,6 +788,7 @@ services:
       PGID: ${PGID}
       TZ: ${TZ}
       PROWLARR__LOG__ANALYTICSENABLED: "false"
+      DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP2SUPPORT: "false"
     volumes:
       - ${SERVICES_DATA_DIR}/prowlarr:/config
     networks:
