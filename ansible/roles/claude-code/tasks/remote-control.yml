@@ -9,7 +9,7 @@
       After=network-online.target home-claude-vault.mount
       Wants=network-online.target
       PartOf=home-claude-vault.mount
-      RequiresMountsFor=/home/claude/.claude
+      RequiresMountsFor=/home/claude/.claude /mnt/data/claude/tmp
       StartLimitIntervalSec=0
 
       [Service]
@@ -18,6 +18,7 @@
       Group=claude
       WorkingDirectory=/home/claude/vault
       Environment=HOME=/home/claude
+      BindPaths=/mnt/data/claude/tmp:/tmp
       ExecStartPre=/bin/sh -c 'grep -q " /home/claude/vault " /proc/mounts && ls -1 /home/claude/vault >/dev/null'
       ExecStart=/home/claude/.local/bin/claude remote-control --name Homelab
       Restart=on-failure

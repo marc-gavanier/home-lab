@@ -13,15 +13,16 @@ AI agent on the Pi that manages the Obsidian notes vault, driven from the Claude
 | Ansible role | `claude-code`                                                                                                                                                                                      |
 | Backup       | the vault is `/mnt/data/services/notes`, backed up by restic; `~claude/.claude` is on the encrypted data volume (`/mnt/data/claude`), not backed up                                                |
 
-| Path                                                                   | Content                                                        |
-|------------------------------------------------------------------------|----------------------------------------------------------------|
-| `/mnt/data/services/notes`                                             | the notes, served by Nextcloud as the `Notes` external storage |
-| `/home/claude/vault`                                                   | bind mount of the notes directory (the vault)                  |
-| `/home/claude/.claude`                                                 | Claude Code config + credentials                               |
-| `/home/claude/.claude/{commands,agents}`                               | Custom commands & subagents (role-mirrored)                    |
-| `/etc/systemd/system/home-claude-vault.mount`                          | the vault bind mount, pulled in by `mnt-data.mount`            |
-| `/etc/systemd/system/claude-remote-control.service`                    | always-on Remote Control                                       |
-| `/etc/systemd/system/home-claude-vault.mount.d/10-remote-control.conf` | pulls Remote Control up with the mount (login-gated)           |
+| Path                                                                   | Content                                                           |
+|------------------------------------------------------------------------|-------------------------------------------------------------------|
+| `/mnt/data/services/notes`                                             | the notes, served by Nextcloud as the `Notes` external storage    |
+| `/home/claude/vault`                                                   | bind mount of the notes directory (the vault)                     |
+| `/home/claude/.claude`                                                 | Claude Code config + credentials                                  |
+| `/mnt/data/claude/tmp`                                                 | what the services see as `/tmp`; files older than 30 days deleted |
+| `/home/claude/.claude/{commands,agents}`                               | Custom commands & subagents (role-mirrored)                       |
+| `/etc/systemd/system/home-claude-vault.mount`                          | the vault bind mount, pulled in by `mnt-data.mount`               |
+| `/etc/systemd/system/claude-remote-control.service`                    | always-on Remote Control                                          |
+| `/etc/systemd/system/home-claude-vault.mount.d/10-remote-control.conf` | pulls Remote Control up with the mount (login-gated)              |
 
 ## How it works
 
@@ -36,6 +37,9 @@ AI agent on the Pi that manages the Obsidian notes vault, driven from the Claude
   and default ACLs give both users `rwx` on every new file. `getfacl` shows them.
 - Remote Control is `PartOf=home-claude-vault.mount` and gates its start on the vault being
   mounted (`ExecStartPre`); a `Wants=` drop-in on the mount starts it again after an unlock.
+- Remote Control and the feed digest get a private `/tmp` on the encrypted volume
+  (`BindPaths=`), so a session cannot fill the host's 1 GiB RAM-backed `/tmp`. A session opened
+  over SSH still uses the host's.
 
 ### Custom commands and subagents
 

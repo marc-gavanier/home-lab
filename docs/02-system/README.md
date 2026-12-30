@@ -22,13 +22,13 @@ The swap occupancy alarm (85 %) and the resize procedure live in
 
 Every recurring write is moved off the SD card or bounded:
 
-| Write source            | Where it goes                                                                                                                                | Role              |
-|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
-| Docker logs & data-root | HDD; `json-file` logs capped 10 MB × 3                                                                                                       | `docker`          |
-| Swap                    | homelab: HDD, systemd `.swap` unit; offsite: zram, in RAM                                                                                    | `storage`, `base` |
-| systemd journal         | persistent, capped (`SystemMaxUse`, drop-in `99-homelab.conf`); homelab: on the encrypted volume, bind-mounted at unlock; offsite: on the SD | `base`, `storage` |
-| `/tmp`                  | tmpfs, size-capped                                                                                                                           | —                 |
-| atime updates           | `noatime` on the SD root, `/mnt/data` and the offsite disk                                                                                   | —                 |
+| Write source            | Where it goes                                                                                                                                | Role                            |
+|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|
+| Docker logs & data-root | HDD; `json-file` logs capped 10 MB × 3                                                                                                       | `docker`                        |
+| Swap                    | homelab: HDD, systemd `.swap` unit; offsite: zram, in RAM                                                                                    | `storage`, `base`               |
+| systemd journal         | persistent, capped (`SystemMaxUse`, drop-in `99-homelab.conf`); homelab: on the encrypted volume, bind-mounted at unlock; offsite: on the SD | `base`, `storage`               |
+| `/tmp`                  | tmpfs, size-capped; restic and the Claude services write their temporary files to the HDD instead                                            | `base`, `deploy`, `claude-code` |
+| atime updates           | `noatime` on the SD root, `/mnt/data` and the offsite disk                                                                                   | —                               |
 
 `log2ram` is not used: residual `/var/log` traffic is negligible and it loses
 the newest logs on a power cut.

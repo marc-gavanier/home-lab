@@ -91,6 +91,16 @@
   loop:
     - /mnt/data/claude
     - /mnt/data/claude/dot-claude
+    - /mnt/data/claude/tmp
+
+- name: vault | Clean the files Claude leaves in its private /tmp
+  ansible.builtin.copy:
+    dest: /etc/tmpfiles.d/claude-tmp.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      e /mnt/data/claude/tmp - - - 30d
 
 - name: vault | Refuse to hide Claude state left on the SD card under the mount
   ansible.builtin.shell:
