@@ -65,6 +65,13 @@
       "description": "SearXNG tags are a date followed by a commit hash (2026.10.9-f4822b3fc). Docker versioning reads the hash as a suffix that must match, so no newer tag was ever compatible and the pin sat 88 days behind. The date is the version; same-day builds are not ordered.",
       "matchPackageNames": ["searxng/searxng"],
       "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d+)\\.(?<patch>\\d+)-[0-9a-f]+$"
+    },
+    {
+      "description": "The Ansible collections are installed from their GitHub repositories. Renovate reads such an entry as a github-tags dependency but keeps the full URL as the package name, and every lookup failed with no-result. The git-tags datasource accepts a URL.",
+      "matchManagers": ["ansible-galaxy"],
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["https://github.com/**"],
+      "overrideDatasource": "git-tags"
     }
   ],
   "customManagers": [
