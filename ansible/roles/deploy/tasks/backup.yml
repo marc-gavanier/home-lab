@@ -78,6 +78,28 @@
       two keys, and only then change restic_password in the vaulted local.yml.
     quiet: true
 
+- name: backup | Create restic's temporary directory on the encrypted volume
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: /mnt/data/tmp, mode: "0755" }
+    - { path: /mnt/data/tmp/restic, mode: "0700" }
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: backup | Clean what an interrupted restic leaves there
+  ansible.builtin.copy:
+    dest: /etc/tmpfiles.d/restic-tmp.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      e /mnt/data/tmp/restic - - - 7d
+
 - name: backup | Create backup systemd service
   ansible.builtin.copy:
     dest: /etc/systemd/system/homelab-backup.service
@@ -94,6 +116,7 @@
       ExecStart=/usr/local/bin/resticprofile --lock-wait 30m -c /opt/homelab/resticprofile.yaml -n homelab copy
       EnvironmentFile=/opt/homelab/backup.env
       Environment=HOME=/root
+      Environment=TMPDIR=/mnt/data/tmp/restic
 
 - name: backup | Look for an installed backup timer
   ansible.builtin.stat:
@@ -150,6 +173,7 @@
       ExecStart=/usr/local/bin/resticprofile --lock-wait 2h -c /opt/homelab/resticprofile.yaml -n homelab check
       EnvironmentFile=/opt/homelab/backup.env
       Environment=HOME=/root
+      Environment=TMPDIR=/mnt/data/tmp/restic
 
 - name: backup | Create local maintenance systemd timer
   ansible.builtin.copy:
