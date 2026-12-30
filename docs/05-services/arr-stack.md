@@ -49,6 +49,11 @@ Jellyfin        reads the library it was already configured with
 - Prowlarr replaces its indexer definitions daily from Prowlarr's own server, unpinned and
   unwatched; a definition decides where the tracker API key is sent. Accepted: Prowlarr cannot
   pin them, and a diff monitor would fire on every weekly churn.
+- Prowlarr speaks HTTP/1.1 only (`DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP2SUPPORT`): some
+  Cloudflare edges announce a zero HPACK table, which .NET mishandles, and they close the
+  connection with `COMPRESSION_ERROR`. Prowlarr then pauses the indexer for up to 24 h and answers
+  429 to Sonarr and Radarr. Remove the variable once
+  [dotnet/runtime#139478](https://github.com/dotnet/runtime/issues/139478) is fixed in the image.
 - The media is not restorable and needs no restore: torrent-sourced, re-obtainable, kept until
   watched. Losing it costs a re-download.
 
