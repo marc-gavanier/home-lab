@@ -41,7 +41,7 @@ them into a synced folder every day ([ADR-039](../../knowledge/decisions/ADR-039
 watched — ADR-035; heavy game files, re-downloadable), `/mnt/data/log` (the persistent journal), `/mnt/data/claude`
 (the `claude` account's working files), `/mnt/data/docker` (the
 images, pulled again from their registries on a rebuild), `/mnt/data/tmp` (restore staging, empty
-between restores), and the OS.
+between restores, and restic's temporary files), and the OS.
 
 The deployed spec is the list of dumped databases that cannot drift (one line per
 database, ten today):
@@ -67,6 +67,11 @@ monthly SMART long test ([`offsite-backup.md`](../../knowledge/runbooks/offsite-
 
 Schedules as actually deployed: `systemctl list-timers 'homelab-*'` on the homelab,
 `systemctl list-timers 'offsite-*'` on the offsite host.
+
+### Temporary files
+
+The three units set `TMPDIR=/mnt/data/tmp/restic`, so a full `/tmp` cannot stop a backup.
+`systemd-tmpfiles` deletes what an interrupted run leaves there after 7 days.
 
 ### Database dumps
 

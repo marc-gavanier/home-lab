@@ -21,6 +21,7 @@
       ExecStart=/usr/local/bin/resticprofile --lock-wait 2h -c /opt/homelab/resticprofile.yaml -n offsite check
       EnvironmentFile=/opt/homelab/backup.env
       Environment=HOME=/root
+      Environment=TMPDIR=/mnt/data/tmp/restic
 
 - name: offsite | Create offsite check systemd timer
   ansible.builtin.copy:
